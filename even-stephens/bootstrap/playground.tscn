@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://bj71fkq1r3yh3"]
+
+[ext_resource type="Texture2D" uid="uid://c2mdqisg0w888" path="res://assets/kenney_ui_png/Blue/Default/button_square_depth_border.png" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://ooxsqbbyrpnq" path="res://assets/kenney_faces/blue_body_square.png" id="2_7mycd"]
+[ext_resource type="Texture2D" uid="uid://sxoylhpixjei" path="res://assets/kenney_faces/blue_hand_thumb.png" id="3_272bh"]
+[ext_resource type="Texture2D" uid="uid://be4rd6sa2jc3b" path="res://assets/kenney_faces/face_b.png" id="4_5vw27"]
+[ext_resource type="Texture2D" uid="uid://k3xr7hw7snb7" path="res://assets/kenney_faces/facial_part_eyebrow_a.png" id="5_kek77"]
+[ext_resource type="Texture2D" uid="uid://dnppr82fd6x27" path="res://assets/kenney_faces/facial_part_eyebrow_b.png" id="6_4c57u"]
+[ext_resource type="Texture2D" uid="uid://d3dhy4qtx5q78" path="res://assets/kenney_physics/elementStone035.png" id="7_5vw27"]
+[ext_resource type="Texture2D" uid="uid://dfcv28jhlobbc" path="res://assets/kenney_food/apple-half.png" id="8_kek77"]
+[ext_resource type="Texture2D" uid="uid://cr2qad1vmibfv" path="res://assets/kenney_ui_png/Grey/Double/button_square_flat.png" id="9_kek77"]
+[ext_resource type="Texture2D" uid="uid://r4bwu4tvulo1" path="res://assets/kenney_coins/coin_01.png" id="10_4c57u"]
+
+[node name="Node" type="Node" unique_id=1036451597]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1618056741]
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=713029568]
+offset_right = 70.0
+offset_bottom = 36.0
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer" unique_id=1696420007]
+offset_right = 160.0
+offset_bottom = 64.0
+texture_normal = ExtResource("1_ig7tw")
+stretch_mode = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=933606267]
+offset_right = 40.0
+offset_bottom = 40.0
+text = "Hello"
+
+[node name="BlueBodySquare" type="Sprite2D" parent="." unique_id=185415985]
+position = Vector2(179, 170)
+texture = ExtResource("2_7mycd")
+
+[node name="BlueHandThumb" type="Sprite2D" parent="." unique_id=1341796874]
+position = Vector2(301, 198)
+texture = ExtResource("3_272bh")
+
+[node name="FaceA" type="Sprite2D" parent="." unique_id=878196417]
+position = Vector2(179, 170)
+texture = ExtResource("4_5vw27")
+
+[node name="FacialPartEyebrowA" type="Sprite2D" parent="." unique_id=501979224]
+position = Vector2(208, 127)
+texture = ExtResource("5_kek77")
+
+[node name="FacialPartEyebrowB" type="Sprite2D" parent="." unique_id=258356888]
+position = Vector2(149, 127)
+texture = ExtResource("6_4c57u")
+
+[node name="ElementStone035" type="Sprite2D" parent="." unique_id=270564362]
+position = Vector2(185, 405)
+texture = ExtResource("7_5vw27")
+
+[node name="AppleHalf" type="Sprite2D" parent="." unique_id=1755083796]
+position = Vector2(215, 277)
+texture = ExtResource("8_kek77")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1772905002]
+offset_left = 243.0
+offset_top = 253.0
+offset_right = 429.0
+offset_bottom = 326.0
+texture = ExtResource("9_kek77")
+patch_margin_left = 40
+patch_margin_top = 40
+patch_margin_right = 40
+patch_margin_bottom = 40
+
+[node name="RichTextLabel" type="RichTextLabel" parent="NinePatchRect" unique_id=803504481]
+visible = false
+layout_mode = 0
+offset_right = 185.0
+offset_bottom = 79.0
+bbcode_enabled = true
+text = "[img]res://assets/kenney_food/apple-half.png[/img]"
+
+[node name="TextureRect" type="TextureRect" parent="NinePatchRect" unique_id=489633408]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 34.0
+offset_bottom = 31.0
+texture = ExtResource("8_kek77")
+expand_mode = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="NinePatchRect" unique_id=221294047]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 5.0
+offset_right = 147.0
+offset_bottom = 30.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "Apple"
+scroll_active = false
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="NinePatchRect" unique_id=1262653064]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 26.0
+offset_right = 177.0
+offset_bottom = 69.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "+2 {coin} for each other food."
+scroll_active = false
+
+[node name="TextureRect2" type="TextureRect" parent="NinePatchRect" unique_id=6035550]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 9.0
+offset_right = 174.0
+offset_bottom = 31.0
+texture = ExtResource("10_4c57u")
+expand_mode = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="NinePatchRect" unique_id=2062823219]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 8.0
+offset_right = 176.0
+offset_bottom = 34.0
+theme_override_constants/outline_size = 5
+text = "2"
+scroll_active = false
+horizontal_alignment = 1
