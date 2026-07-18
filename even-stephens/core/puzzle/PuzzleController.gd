@@ -1,6 +1,37 @@
 extends Node
 class_name PuzzleController
 
+var dragging_physical: FoodPhysicsRender
+var dragging_render: FoodDragRender
+var hovering: Array[FoodPhysicsRender] = []
+var all_food: Array[FoodPhysicsRender] = []
+
+func started_hovering(it):
+	hovering.append(it)
+
+func stopped_hovering(it):
+	hovering.erase(it)
+	
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("click"):
+		if hovering.size() == 1:
+			dragging_physical = hovering[0]
+			dragging_physical.freeze = true
+			dragging_physical.visible = false
+			dragging_render = dragging_physical.create_drag_render()
+	if Input.is_action_just_released("click"):
+		if dragging_render and dragging_physical:
+			dragging_render.queue_free()
+			dragging_physical.global_position = dragging_render.global_position
+			dragging_physical.freeze = false
+			dragging_physical.visible = true
+			dragging_physical = null
+			dragging_render = null
+		
+	if dragging_render:
+		dragging_render.global_position = dragging_render.get_global_mouse_position()
+	
+
 static func create(parent: Node) -> PuzzleController: 
 	var it = load("res://core/puzzle/puzzle_controller.tscn").instantiate()
 	parent.add_child(it)
@@ -21,10 +52,11 @@ func load_foods(level: Registry.Level):
 	
 	for food: Registry.Food in level.foods:	
 		var render := FoodPhysicsRender.create(food_container)
-		render.initialize(food)
+		render.initialize(food, self)
 		render.position.x = left_pad + (level.foods.find(food) * food_width)
 		render.position.y = -50
 		render.apply_impulse(Vector2(20,20) * randf(), Vector2(20, 20) * randf())
+		all_food.append(render)
 
 
 	

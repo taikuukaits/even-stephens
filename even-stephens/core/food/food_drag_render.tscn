@@ -3,15 +3,8 @@
 [ext_resource type="Script" uid="uid://bxq1ynciehg82" path="res://core/food/FoodDragRender.gd" id="1_det7i"]
 [ext_resource type="Texture2D" uid="uid://cn3hyicahxit3" path="res://assets/kenney_food/apple.png" id="2_knfvx"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_7mnly"]
-radius = 18.027756
-
-[node name="FoodRender" type="RigidBody2D" unique_id=1660835846]
-mass = 0.2
+[node name="FoodRender" type="Node2D" unique_id=36082044]
 script = ExtResource("1_det7i")
 
 [node name="Apple" type="Sprite2D" parent="." unique_id=1959370597]
 texture = ExtResource("2_knfvx")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1408595431]
-shape = SubResource("CircleShape2D_7mnly")

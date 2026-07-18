@@ -110,10 +110,11 @@ shape = SubResource("RectangleShape2D_6ta3h")
 position = Vector2(135, 639)
 shape = SubResource("RectangleShape2D_ce1rl")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1154366824]
+[node name="FeedingArea" type="Area2D" parent="." unique_id=1154366824]
+unique_name_in_owner = true
 position = Vector2(2, -5)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1299242112]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FeedingArea" unique_id=1299242112]
 position = Vector2(135, 579.5)
 shape = SubResource("RectangleShape2D_nl7bt")
 
