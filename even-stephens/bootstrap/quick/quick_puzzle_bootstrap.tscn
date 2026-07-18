@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bma02er43ylnu"]
+
+[ext_resource type="Script" uid="uid://brdlkhl411w03" path="res://bootstrap/quick/QuickPuzzleBootstrap.gd" id="1_gkm18"]
+
+[node name="QuickPuzzleBootstrap" type="Node2D" unique_id=447718430]
+script = ExtResource("1_gkm18")

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dsl7kvvvnd6q3"]
+
+[ext_resource type="Script" uid="uid://bueksrj4byccl" path="res://bootstrap/main/MainBootstrap.gd" id="1_0p57e"]
+[ext_resource type="Script" uid="uid://d32f5y587pdk2" path="res://core/puzzle/PuzzleController.gd" id="2_k3sfe"]
+
+[node name="MainBootstrap" type="Node2D" unique_id=2125091149]
+script = ExtResource("1_0p57e")
+
+[node name="PuzzleController" type="Node2D" parent="." unique_id=1540120267]
+script = ExtResource("2_k3sfe")

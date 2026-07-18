@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://diky4854f41bp"]
+
+[ext_resource type="Script" uid="uid://m4cd7f53gtaa" path="res://core/food/FoodPhysicsRender.gd" id="1_f0wff"]
+[ext_resource type="Texture2D" uid="uid://cn3hyicahxit3" path="res://assets/kenney_food/apple.png" id="2_ehpcv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7mnly"]
+radius = 18.027756
+
+[node name="FoodRender" type="RigidBody2D" unique_id=1660835846]
+mass = 0.2
+script = ExtResource("1_f0wff")
+
+[node name="Apple" type="Sprite2D" parent="." unique_id=1959370597]
+texture = ExtResource("2_ehpcv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1408595431]
+shape = SubResource("CircleShape2D_7mnly")
+
+[node name="MouseArea" type="Area2D" parent="." unique_id=1014848530]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="MouseArea" unique_id=326464788]
+shape = SubResource("CircleShape2D_7mnly")

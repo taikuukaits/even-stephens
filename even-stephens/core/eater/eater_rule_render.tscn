@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cktlct122d2jf"]
+
+[ext_resource type="Texture2D" uid="uid://cr2qad1vmibfv" path="res://assets/kenney_ui_png/Grey/Double/button_square_flat.png" id="1_o450t"]
+[ext_resource type="Script" uid="uid://cbsnh8qwteh35" path="res://core/eater/EaterRuleRender.gd" id="2_wk7hy"]
+
+[node name="NinePatchRect" type="NinePatchRect" unique_id=1195673267]
+offset_left = 243.0
+offset_top = 253.0
+offset_right = 429.0
+offset_bottom = 326.0
+texture = ExtResource("1_o450t")
+patch_margin_left = 40
+patch_margin_top = 40
+patch_margin_right = 40
+patch_margin_bottom = 40
+script = ExtResource("2_wk7hy")
+
+[node name="RuleLabel" type="RichTextLabel" parent="." unique_id=1183429120]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 13.0
+offset_top = 10.0
+offset_right = 174.0
+offset_bottom = 69.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "All eaters must have equal flavor."
+scroll_active = false

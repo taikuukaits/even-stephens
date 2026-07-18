@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://ca6h7mr61t61h"]
+
+[ext_resource type="Script" uid="uid://bcckrs0ahutb3" path="res://core/food/FoodRuleRender.gd" id="1_mi7a6"]
+[ext_resource type="Texture2D" uid="uid://cr2qad1vmibfv" path="res://assets/kenney_ui_png/Grey/Double/button_square_flat.png" id="2_425b0"]
+[ext_resource type="Texture2D" uid="uid://dfcv28jhlobbc" path="res://assets/kenney_food/apple-half.png" id="3_vl3eq"]
+[ext_resource type="Texture2D" uid="uid://r4bwu4tvulo1" path="res://assets/kenney_coins/coin_01.png" id="4_syrgk"]
+
+[node name="FoodRuleRender" type="Node2D" unique_id=529448052]
+script = ExtResource("1_mi7a6")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=417105689]
+offset_right = 186.0
+offset_bottom = 80.0
+texture = ExtResource("2_425b0")
+patch_margin_left = 40
+patch_margin_top = 40
+patch_margin_right = 40
+patch_margin_bottom = 40
+
+[node name="RichTextLabel" type="RichTextLabel" parent="NinePatchRect" unique_id=1680208544]
+visible = false
+layout_mode = 0
+offset_right = 185.0
+offset_bottom = 79.0
+bbcode_enabled = true
+text = "[img]res://assets/kenney_food/apple-half.png[/img]"
+
+[node name="TextureRect" type="TextureRect" parent="NinePatchRect" unique_id=1393856658]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 34.0
+offset_bottom = 31.0
+texture = ExtResource("3_vl3eq")
+expand_mode = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="NinePatchRect" unique_id=1685415469]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 5.0
+offset_right = 147.0
+offset_bottom = 30.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "Apple"
+scroll_active = false
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="NinePatchRect" unique_id=1686638238]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 26.0
+offset_right = 177.0
+offset_bottom = 69.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "+2 {coin} for each other food."
+scroll_active = false
+
+[node name="TextureRect2" type="TextureRect" parent="NinePatchRect" unique_id=1928850466]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 9.0
+offset_right = 174.0
+offset_bottom = 31.0
+texture = ExtResource("4_syrgk")
+expand_mode = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="NinePatchRect" unique_id=320743291]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 8.0
+offset_right = 176.0
+offset_bottom = 34.0
+theme_override_constants/outline_size = 5
+text = "2"
+scroll_active = false
+horizontal_alignment = 1
