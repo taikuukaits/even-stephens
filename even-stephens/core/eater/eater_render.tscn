@@ -3,9 +3,7 @@
 [ext_resource type="Script" uid="uid://bj5ltncygl5xf" path="res://core/eater/EaterRender.gd" id="1_4i78c"]
 [ext_resource type="Texture2D" uid="uid://ooxsqbbyrpnq" path="res://assets/kenney_faces/blue_body_square.png" id="2_t8am4"]
 [ext_resource type="Texture2D" uid="uid://sxoylhpixjei" path="res://assets/kenney_faces/blue_hand_thumb.png" id="3_6ta3h"]
-[ext_resource type="Texture2D" uid="uid://be4rd6sa2jc3b" path="res://assets/kenney_faces/face_b.png" id="4_ce1rl"]
-[ext_resource type="Texture2D" uid="uid://k3xr7hw7snb7" path="res://assets/kenney_faces/facial_part_eyebrow_a.png" id="5_nl7bt"]
-[ext_resource type="Texture2D" uid="uid://dnppr82fd6x27" path="res://assets/kenney_faces/facial_part_eyebrow_b.png" id="6_72eus"]
+[ext_resource type="Texture2D" uid="uid://dv1o64yh6qvbh" path="res://assets/kenney_faces/face_a.png" id="4_a4tax"]
 [ext_resource type="Texture2D" uid="uid://d1gmy3uc0p10o" path="res://assets/kenney_ui_png/Grey/Default/button_square_flat.png" id="7_t8am4"]
 [ext_resource type="Texture2D" uid="uid://ddpg0id3x8820" path="res://assets/open_box-.png" id="10_6ta3h"]
 [ext_resource type="Texture2D" uid="uid://r4bwu4tvulo1" path="res://assets/kenney_coins/coin_01.png" id="10_ce1rl"]
@@ -19,45 +17,43 @@ size = Vector2(264, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nl7bt"]
 size = Vector2(236, 95)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a4tax"]
+size = Vector2(152, 123)
+
 [node name="Eater" type="Node2D" unique_id=1340292261]
 script = ExtResource("1_4i78c")
 
 [node name="BlueBodySquare" type="Sprite2D" parent="." unique_id=501824283]
-position = Vector2(100, 458.5)
+position = Vector2(138, 278.5)
 scale = Vector2(0.95, 0.7687499)
 texture = ExtResource("2_t8am4")
 
 [node name="BlueHandThumb" type="Sprite2D" parent="." unique_id=441102390]
+visible = false
 position = Vector2(205.00002, 492)
 scale = Vector2(0.640625, 0.6315789)
 texture = ExtResource("3_6ta3h")
 
-[node name="FaceA" type="Sprite2D" parent="." unique_id=1653302570]
-position = Vector2(104, 476)
-texture = ExtResource("4_ce1rl")
+[node name="Face" type="Sprite2D" parent="." unique_id=1653302570]
+unique_name_in_owner = true
+position = Vector2(140, 281)
+texture = ExtResource("4_a4tax")
 
-[node name="FacialPartEyebrowA" type="Sprite2D" parent="." unique_id=1984734131]
-position = Vector2(133, 433)
-texture = ExtResource("5_nl7bt")
-
-[node name="FacialPartEyebrowB" type="Sprite2D" parent="." unique_id=925186491]
-position = Vector2(74, 433)
-texture = ExtResource("6_72eus")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=550173838]
-offset_left = 14.0
-offset_top = 126.0
-offset_right = 253.0
-offset_bottom = 368.0
+[node name="RuleContainer" type="VBoxContainer" parent="." unique_id=550173838]
+unique_name_in_owner = true
+offset_left = 17.0
+offset_top = -54.0
+offset_right = 256.0
+offset_bottom = 188.0
 alignment = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=1088622593]
+[node name="CenterContainer" type="CenterContainer" parent="RuleContainer" unique_id=1088622593]
 layout_mode = 2
 
-[node name="MarginContainer" type="PanelContainer" parent="VBoxContainer" unique_id=881104005]
+[node name="MarginContainer" type="PanelContainer" parent="RuleContainer" unique_id=881104005]
 layout_mode = 2
 
-[node name="NinePatchRect" type="NinePatchRect" parent="VBoxContainer/MarginContainer" unique_id=1561232853]
+[node name="NinePatchRect" type="NinePatchRect" parent="RuleContainer/MarginContainer" unique_id=1561232853]
 layout_mode = 2
 texture = ExtResource("7_t8am4")
 patch_margin_left = 16
@@ -65,29 +61,32 @@ patch_margin_top = 16
 patch_margin_right = 16
 patch_margin_bottom = 16
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MarginContainer" unique_id=844992118]
+[node name="MarginContainer" type="MarginContainer" parent="RuleContainer/MarginContainer" unique_id=844992118]
 layout_mode = 2
 theme_override_constants/margin_left = 2
 theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="RichTextLabel4" type="RichTextLabel" parent="VBoxContainer/MarginContainer/MarginContainer" unique_id=745770489]
+[node name="RuleText" type="RichTextLabel" parent="RuleContainer/MarginContainer/MarginContainer" unique_id=745770489]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/default_color = Color(0.5019608, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
 text = "Balance the Scales
 All eaters must have the same value."
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1693677069]
 offset_left = 10.0
-offset_top = 525.0
+offset_top = 345.0
 offset_right = 518.0
-offset_bottom = 741.0
+offset_bottom = 561.0
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("10_6ta3h")
 patch_margin_left = 50
@@ -96,7 +95,7 @@ patch_margin_right = 50
 patch_margin_bottom = 50
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=223521869]
-position = Vector2(2, -5)
+position = Vector2(2, -185)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1712183968]
 position = Vector2(9, 582)
@@ -112,7 +111,7 @@ shape = SubResource("RectangleShape2D_ce1rl")
 
 [node name="FeedingArea" type="Area2D" parent="." unique_id=1154366824]
 unique_name_in_owner = true
-position = Vector2(2, -5)
+position = Vector2(2, -185)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FeedingArea" unique_id=1299242112]
 position = Vector2(135, 579.5)
@@ -120,17 +119,17 @@ shape = SubResource("RectangleShape2D_nl7bt")
 
 [node name="NameLabel" type="RichTextLabel" parent="." unique_id=1904165238]
 unique_name_in_owner = true
-offset_left = 5.0
-offset_top = 371.0
-offset_right = 201.0
-offset_bottom = 394.0
+offset_left = 43.0
+offset_top = 191.0
+offset_right = 239.0
+offset_bottom = 214.0
 theme_override_constants/outline_size = 6
 text = "Carl"
 scroll_active = false
 horizontal_alignment = 1
 
 [node name="Flava" type="Node2D" parent="." unique_id=69382544]
-position = Vector2(214, 433)
+position = Vector2(226, 367)
 
 [node name="TextureRect2" type="TextureRect" parent="Flava" unique_id=675153925]
 offset_left = -28.0
@@ -153,3 +152,11 @@ text = "2"
 scroll_active = false
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="MouseArea" type="Area2D" parent="." unique_id=1102227374]
+unique_name_in_owner = true
+position = Vector2(139, 279)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseArea" unique_id=1450752171]
+position = Vector2(-1, -0.5)
+shape = SubResource("RectangleShape2D_a4tax")

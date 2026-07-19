@@ -1,6 +1,46 @@
 [gd_scene format=3 uid="uid://bma02er43ylnu"]
 
 [ext_resource type="Script" uid="uid://brdlkhl411w03" path="res://bootstrap/quick/QuickPuzzleBootstrap.gd" id="1_gkm18"]
+[ext_resource type="Texture2D" uid="uid://crrpigr8r33m3" path="res://assets/kenney_ui_png/Green/Double/button_rectangle_line.png" id="2_q161n"]
+[ext_resource type="FontFile" uid="uid://brbv5r57fcnv1" path="res://core/OpenComicFont.ttf" id="3_rg88g"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8xa1u"]
+texture = ExtResource("2_q161n")
+texture_margin_left = 25.0
+texture_margin_top = 25.0
+texture_margin_right = 25.0
+texture_margin_bottom = 25.0
 
 [node name="QuickPuzzleBootstrap" type="Node2D" unique_id=447718430]
 script = ExtResource("1_gkm18")
+level_id = "3"
+
+[node name="Victory" type="Control" parent="." unique_id=1504287107]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Victory" unique_id=236701090]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 43.0
+offset_right = 1082.0
+offset_bottom = 604.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8xa1u")
+
+[node name="Label" type="Label" parent="Victory" unique_id=1261807033]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 226.0
+offset_right = 1053.0
+offset_bottom = 436.0
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = ExtResource("3_rg88g")
+theme_override_font_sizes/font_size = 64
+text = "All scales balanced!
+
+thanks for playing!"
+horizontal_alignment = 1
+vertical_alignment = 1

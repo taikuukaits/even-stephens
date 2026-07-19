@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dwk8k12c84nm2"]
+
+[ext_resource type="Script" uid="uid://bp7fqpclekubm" path="res://core/food/SplashRender.gd" id="1_24gjv"]
+[ext_resource type="Texture2D" uid="uid://cn3hyicahxit3" path="res://assets/kenney_food/apple.png" id="2_cvlhm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7mnly"]
+radius = 18.027756
+
+[node name="SplashRender" type="RigidBody2D" unique_id=1660835846]
+mass = 0.2
+gravity_scale = 0.1
+script = ExtResource("1_24gjv")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1959370597]
+unique_name_in_owner = true
+texture = ExtResource("2_cvlhm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1408595431]
+shape = SubResource("CircleShape2D_7mnly")

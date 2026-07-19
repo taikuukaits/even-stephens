@@ -4,8 +4,16 @@ class_name FoodPhysicsRender
 @onready
 var mouse_area: Area2D = %MouseArea
 
+@onready
+var sprite: Sprite2D = %Sprite
+
 var controller: PuzzleController
 
+var current_value:int = 0
+func update_current_value(current_value_): 
+	current_value = current_value_
+	#value_label.text = str(current_value)
+	
 static func create(parent: Node) -> FoodPhysicsRender: 
 	var it = load("res://core/food/food_physics_render.tscn").instantiate()
 	parent.add_child(it)
@@ -15,6 +23,8 @@ var food: Registry.Food
 func initialize(food_: Registry.Food, controller_: PuzzleController):
 	food = food_
 	controller = controller_
+	
+	sprite.texture = food.get_physics_texture()
 
 
 func create_drag_render():
@@ -38,8 +48,19 @@ var rule_render: FoodRuleRender
 func show_rules():
 	if not rule_render: 
 		rule_render = FoodRuleRender.create(self)
+		
+		rule_render.set_rule_text(food.displayable_rule_text)
+		rule_render.set_title_text(food.name)
+		rule_render.set_icon_texture(food.get_icon_texture())
+		
 	else:
 		rule_render.visible = true
+		
+	var color = "white"
+	if current_value != food.base_value:
+		color = "yellow"
+		
+	rule_render.update_current_value(current_value, color)
 	rule_render.global_position = global_position + Vector2(35, -20)
 	
 func hide_rules():

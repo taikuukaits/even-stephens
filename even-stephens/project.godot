@@ -11,13 +11,17 @@ config_version=5
 [application]
 
 config/name="even-stephens"
-run/main_scene="uid://bma02er43ylnu"
+run/main_scene="uid://bdsxaejl0stdh"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [display]
 
 window/stretch/mode="viewport"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/script-ide/plugin.cfg")
 
 [input]
 

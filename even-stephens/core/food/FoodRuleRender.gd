@@ -12,3 +12,25 @@ static func create(parent: Node) -> FoodRuleRender:
 	var it = load("res://core/food/food_rule_render.tscn").instantiate()
 	wrapper.add_child(it)
 	return it
+	
+	
+@onready var value_label: RichTextLabel = %ValueLabel
+@onready var rule_text_label: RichTextLabel = %RuleText
+@onready var icon_rect: TextureRect = %IconRect
+@onready var title_label: RichTextLabel = %TitleLabel
+
+
+func set_icon_texture(texture):
+	icon_rect.texture = texture
+
+func set_rule_text(text):
+	rule_text_label.text = text
+
+func set_title_text(text):
+	title_label.text = text
+
+	
+var current_value:int = 0
+func update_current_value(current_value_, color = "white"): 
+	current_value = current_value_
+	value_label.text = "[color=" + color + "]" + str(current_value)

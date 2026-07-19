@@ -1,75 +1,98 @@
 [gd_scene format=3 uid="uid://ca6h7mr61t61h"]
 
 [ext_resource type="Script" uid="uid://bcckrs0ahutb3" path="res://core/food/FoodRuleRender.gd" id="1_mi7a6"]
-[ext_resource type="Texture2D" uid="uid://cr2qad1vmibfv" path="res://assets/kenney_ui_png/Grey/Double/button_square_flat.png" id="2_425b0"]
+[ext_resource type="Texture2D" uid="uid://d1gmy3uc0p10o" path="res://assets/kenney_ui_png/Grey/Default/button_square_flat.png" id="2_425b0"]
 [ext_resource type="Texture2D" uid="uid://dfcv28jhlobbc" path="res://assets/kenney_food/apple-half.png" id="3_vl3eq"]
 [ext_resource type="Texture2D" uid="uid://r4bwu4tvulo1" path="res://assets/kenney_coins/coin_01.png" id="4_syrgk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_425b0"]
 
 [node name="FoodRuleRender" type="Node2D" unique_id=529448052]
 script = ExtResource("1_mi7a6")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=417105689]
-offset_right = 186.0
-offset_bottom = 80.0
+[node name="PanelContainer" type="CenterContainer" parent="." unique_id=1499681401]
+offset_right = 245.0
+offset_bottom = 77.0
+size_flags_horizontal = 0
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer" unique_id=765066223]
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="PanelContainer/MarginContainer2" unique_id=417105689]
+layout_mode = 2
 texture = ExtResource("2_425b0")
-patch_margin_left = 40
-patch_margin_top = 40
-patch_margin_right = 40
-patch_margin_bottom = 40
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
 
-[node name="RichTextLabel" type="RichTextLabel" parent="NinePatchRect" unique_id=1680208544]
-visible = false
-layout_mode = 0
-offset_right = 185.0
-offset_bottom = 79.0
-bbcode_enabled = true
-text = "[img]res://assets/kenney_food/apple-half.png[/img]"
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer2" unique_id=460796072]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
-[node name="TextureRect" type="TextureRect" parent="NinePatchRect" unique_id=1393856658]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer2/MarginContainer" unique_id=59692847]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer2/MarginContainer/VBoxContainer" unique_id=1819563944]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="PanelContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=861009510]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+
+[node name="IconRect" type="TextureRect" parent="PanelContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer/Control" unique_id=1393856658]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 0
-offset_left = 4.0
-offset_top = 1.0
-offset_right = 34.0
-offset_bottom = 31.0
+offset_left = -3.0
+offset_top = -7.0
+offset_right = 37.0
+offset_bottom = 33.0
 texture = ExtResource("3_vl3eq")
 expand_mode = 1
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="NinePatchRect" unique_id=1685415469]
-layout_mode = 0
-offset_left = 33.0
-offset_top = 5.0
-offset_right = 147.0
-offset_bottom = 30.0
+[node name="TitleLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1685415469]
+unique_name_in_owner = true
+layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
 text = "Apple"
+fit_content = true
 scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
 
-[node name="RichTextLabel4" type="RichTextLabel" parent="NinePatchRect" unique_id=1686638238]
-layout_mode = 0
-offset_left = 13.0
-offset_top = 26.0
-offset_right = 177.0
-offset_bottom = 69.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-text = "+2 {coin} for each other food."
-scroll_active = false
+[node name="ValueContainer" type="PanelContainer" parent="PanelContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=106987708]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/panel = SubResource("StyleBoxEmpty_425b0")
 
-[node name="TextureRect2" type="TextureRect" parent="NinePatchRect" unique_id=1928850466]
-layout_mode = 0
-offset_left = 152.0
-offset_top = 9.0
-offset_right = 174.0
-offset_bottom = 31.0
+[node name="ValueIcon" type="TextureRect" parent="PanelContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer/ValueContainer" unique_id=1928850466]
+layout_mode = 2
 texture = ExtResource("4_syrgk")
 expand_mode = 1
+stretch_mode = 5
 
-[node name="RichTextLabel3" type="RichTextLabel" parent="NinePatchRect" unique_id=320743291]
-layout_mode = 0
-offset_left = 150.0
-offset_top = 8.0
-offset_right = 176.0
-offset_bottom = 34.0
+[node name="ValueLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer/ValueContainer" unique_id=320743291]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/line_separation = 3
 theme_override_constants/outline_size = 5
+bbcode_enabled = true
 text = "2"
 scroll_active = false
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RuleText" type="RichTextLabel" parent="PanelContainer/MarginContainer2/MarginContainer/VBoxContainer" unique_id=1686638238]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "+2 {coin} for each other food."
+fit_content = true
+scroll_active = false
+autowrap_mode = 0

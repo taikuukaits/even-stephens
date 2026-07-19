@@ -25,6 +25,10 @@ class Food:
 	var name = ""
 	var base_value = 0
 	var rules: Array[FoodRule] = []
+	var displayable_rule_text: String = ""
+	var raw_rule_text: String = ""
+	var icon_texture_path: String = ""
+	var physics_texture_path: String = ""
 
 	func set_name(name_) -> Food:
 		name = name_
@@ -39,6 +43,12 @@ class Food:
 		r.food = self
 		rules.append(r)
 		return r
+		
+	func get_icon_texture():
+		return load(icon_texture_path)
+		
+	func get_physics_texture():
+		return load(physics_texture_path)
 		
 class FoodRule:
 	var rule_text = ""
