@@ -29,7 +29,8 @@ class FoodState:
 	#runtime
 	var assigned_eater: Registry.Eater
 	var synced_eater_state: EaterState
-	var current_value: int = 0
+	var synced_happy = false
+	var synced_happy_reason = ""
 	
 class EaterState: 
 	var eater: Registry.Eater
@@ -38,10 +39,9 @@ class EaterState:
 	# non authoritative
 	var synced_associated_physical_renders: Array[FoodPhysicsRender] 
 	var synced_associated_foods: Array[Registry.Food]
+	var synced_associated_food_state: Array[FoodState]
 	var synced_happy = false
 	
-	#runtime
-	var current_value: int = 0
 	
 var food_states: Array[FoodState]
 var eater_states: Array[EaterState]
@@ -66,6 +66,7 @@ func sync_state():
 	for eater: EaterState in eater_states:
 		eater.synced_associated_foods.clear()
 		eater.synced_associated_physical_renders.clear()
+		eater.synced_associated_food_state.clear()
 		
 	for food_state: FoodState in food_states:
 		food_state.synced_eater_state = null
@@ -75,7 +76,8 @@ func sync_state():
 					food_state.synced_eater_state = eater_state
 					eater_state.synced_associated_foods.append(food_state.food)
 					eater_state.synced_associated_physical_renders.append(food_state.render)
-	
+					eater_state.synced_associated_food_state.append(food_state)
+	 
 	# and now recalculate the values
 	for eater_state: PuzzleController.EaterState in eater_states:
 		eater_state.synced_happy = false
@@ -83,31 +85,14 @@ func sync_state():
 	Evaluator.new().evaluate(food_states, eater_states)
 		
 	# and finally update them
-	for eater_state: EaterState in eater_states:
-		eater_state.eater_render.update_current_value(eater_state.current_value)
 	for food_state: FoodState in food_states:
-		food_state.render.update_current_value(food_state.current_value)
+		food_state.render.update_happiness(food_state.synced_happy)
 		
 	var all_food_distributed = true
 	for food_state: FoodState in food_states:
 		if not food_state.assigned_eater:
 			all_food_distributed = false
 			
-	# and update happiness
-	var value = 0
-	var highest = 0
-	var value_found = false
-	var all_same = true
-	for eater_state: EaterState in eater_states:
-		if not value_found:
-			value = eater_state.current_value
-			highest = value
-			value_found = true
-		if highest < eater_state.current_value:
-			highest = eater_state.current_value
-		if value != eater_state.current_value:
-			all_same = false
-	
 	var all_happy = true
 	for eater_state: EaterState in eater_states:
 		if not all_food_distributed:
@@ -115,17 +100,27 @@ func sync_state():
 			eater_state.eater_render.set_hover_text("You can't keep food for yourself!", "red")
 			all_happy = false
 			continue
-		
-		if all_same:
-			eater_state.eater_render.show_happy()
-			eater_state.eater_render.set_hover_text("This seems fair!", "dark_green")
-		elif eater_state.current_value < highest:
+			
+		var food_happy = true
+		var food_unhappy_reason = ""
+		var at_least_one_food = false
+		for food: FoodState in eater_state.synced_associated_food_state:
+			at_least_one_food = true
+			food_happy = food_happy and food.synced_happy
+			if not food.synced_happy:
+				food_unhappy_reason += food.food.name + ": " + food.synced_happy_reason + "\n"
+				
+		if not at_least_one_food:
 			eater_state.eater_render.show_sad()
-			eater_state.eater_render.set_hover_text("This is not equal.", "red")
+			eater_state.eater_render.set_hover_text("This is not fair, I should get something!", "red")
 			all_happy = false
-		else:
+		elif food_happy:
 			eater_state.eater_render.show_happy()
 			eater_state.eater_render.set_hover_text("This seems fair!", "dark_green")
+		else:
+			eater_state.eater_render.show_sad()
+			eater_state.eater_render.set_hover_text("This is not fair! \n" + food_unhappy_reason, "red")
+			all_happy = false
 			
 	if all_happy:
 		serve_button.disabled = false

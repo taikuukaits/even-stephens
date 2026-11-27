@@ -9,10 +9,13 @@ var sprite: Sprite2D = %Sprite
 
 var controller: PuzzleController
 
-var current_value:int = 0
-func update_current_value(current_value_): 
-	current_value = current_value_
-	#value_label.text = str(current_value)
+var happiness = false
+func update_happiness(happiness_): 
+	happiness = happiness_
+	if happiness:
+		self.modulate = Color.WHITE
+	else:
+		self.modulate = Color.DARK_GRAY
 	
 static func create(parent: Node) -> FoodPhysicsRender: 
 	var it = load("res://core/food/food_physics_render.tscn").instantiate()
@@ -52,15 +55,12 @@ func show_rules():
 		rule_render.set_rule_text(food.displayable_rule_text)
 		rule_render.set_title_text(food.name)
 		rule_render.set_icon_texture(food.get_icon_texture())
+		rule_render.set_tags(food.tags)
 		
 	else:
 		rule_render.visible = true
 		
-	var color = "white"
-	if current_value != food.base_value:
-		color = "yellow"
-		
-	rule_render.update_current_value(current_value, color)
+	rule_render.update_current_happiness(happiness)
 	rule_render.global_position = global_position + Vector2(35, -20)
 	
 func hide_rules():

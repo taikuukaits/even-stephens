@@ -50,10 +50,6 @@ func _ready() -> void:
 func get_global_feed_position():
 	return face.to_global(face.get_rect().get_center()) + Vector2(0, 35)
 
-func update_current_value(current_value_): 
-	current_value = current_value_
-	value_label.text = str(current_value)
-
 func on_mouse_entered():
 	rule_container.visible = true
 	

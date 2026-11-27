@@ -13,7 +13,6 @@ texture_margin_bottom = 25.0
 
 [node name="QuickPuzzleBootstrap" type="Node2D" unique_id=447718430]
 script = ExtResource("1_gkm18")
-level_id = "3"
 
 [node name="Victory" type="Control" parent="." unique_id=1504287107]
 visible = false

@@ -30,6 +30,11 @@ class Food:
 	var icon_texture_path: String = ""
 	var physics_texture_path: String = ""
 
+	var tags = []
+	func set_tags(tags_) -> Food:
+		tags = tags_
+		return self
+
 	func set_name(name_) -> Food:
 		name = name_
 		return self

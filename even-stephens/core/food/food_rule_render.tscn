@@ -66,6 +66,7 @@ autowrap_mode = 0
 vertical_alignment = 1
 
 [node name="ValueContainer" type="PanelContainer" parent="PanelContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=106987708]
+visible = false
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 size_flags_horizontal = 10
@@ -92,7 +93,18 @@ vertical_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
 text = "+2 {coin} for each other food."
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="TagText" type="RichTextLabel" parent="PanelContainer/MarginContainer2/MarginContainer/VBoxContainer" unique_id=2102964979]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+text = "[bgcolor=purple] Wine [/bgcolor][bgcolor=white] [/bgcolor] [bgcolor=purple] Wine [/bgcolor]"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
